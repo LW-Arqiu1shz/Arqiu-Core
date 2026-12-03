@@ -1,0 +1,45 @@
+// 阿秋模组核心（Arqiu Core）—— Minecraft 1.20.1 / Forge
+// 阿秋的模组共用的功能（更新提醒、模组列表双语名称…）：内嵌（jar-in-jar）进阿秋的每个模组。
+plugins {
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+// 构建轮次 -rN 只用于本机测试 jar 的文件名：写在不入库的 round.properties（mod_round=N）；没有这个文件时 jar 不带 -rN。
+def roundFile = file('round.properties')
+def roundProps = new Properties()
+if (roundFile.exists()) { roundFile.withInputStream { roundProps.load(it) } }
+def modRound = roundProps.getProperty('mod_round', '').trim()
+version = modRound ? "${mod_version}-r${modRound}" : mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+// 模组列表双语名称用的客户端 Mixin（见 mixin.client）
+mixin {
+    add sourceSets.main, 'arqiucore.refmap.json'
+    config 'arqiucore.mixins.json'
+    quiet
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    def props = [minecraft_version_range: minecraft_version_range, loader_version_range: loader_version_range,
+                 mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version]
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/mods.toml') { expand props }
+}
+
+// 1.20.1 正式环境是 SRG 名，每次 jar 之后必须重混淆
+tasks.named('jar') { finalizedBy 'reobfJar' }
