@@ -1,0 +1,10 @@
+{
+  "fml.menu.mods.info.displayname.arqiucore": "Arqiu Core",
+  "fml.menu.mods.info.description.arqiucore": "Core for all mods from Arqiu-owo",
+  "message.arqiucore.name_language": "en",
+  "message.arqiucore.header": "New versions of your mods are out!",
+  "message.arqiucore.update": "[Update]",
+  "message.arqiucore.open_page": "Open the download page",
+  "message.arqiucore.how_to_turn_off": "To turn this off, set enabled=false in config/arqiucore.properties",
+  "message.arqiucore.offline": "The update check could not finish because of a network problem; your mods may be out of date."
+}

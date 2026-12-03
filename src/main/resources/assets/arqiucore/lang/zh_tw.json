@@ -1,0 +1,10 @@
+{
+  "fml.menu.mods.info.displayname.arqiucore": "阿秋模組核心",
+  "fml.menu.mods.info.description.arqiucore": "Arqiu-owo 所有模組的核心",
+  "message.arqiucore.name_language": "zh",
+  "message.arqiucore.header": "你的模組有新版本啦！",
+  "message.arqiucore.update": "[前往更新]",
+  "message.arqiucore.open_page": "開啟 MC百科 下載頁",
+  "message.arqiucore.how_to_turn_off": "不想看到提醒：把 config/arqiucore.properties 裡的 enabled 改成 false",
+  "message.arqiucore.offline": "由於網路問題，更新檢查無法正常進行，模組版本可能落後。"
+}
