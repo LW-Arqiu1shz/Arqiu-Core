@@ -1,0 +1,11 @@
+{
+  "modmenu.nameTranslation.arqiucore": "阿秋模组核心",
+  "modmenu.summaryTranslation.arqiucore": "Arqiu-owo 所有模组的核心",
+  "modmenu.descriptionTranslation.arqiucore": "Arqiu-owo 所有模组的核心",
+  "message.arqiucore.name_language": "zh",
+  "message.arqiucore.header": "你的模组有新版本啦！",
+  "message.arqiucore.update": "[前往更新]",
+  "message.arqiucore.open_page": "打开 MC百科 下载页",
+  "message.arqiucore.how_to_turn_off": "不想看到提醒：把 config/arqiucore.properties 里的 enabled 改成 false",
+  "message.arqiucore.offline": "由于网络问题，更新检查无法正常进行，模组版本可能落后。"
+}
