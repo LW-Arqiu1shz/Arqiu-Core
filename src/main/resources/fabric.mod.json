@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "arqiucore",
+  "version": "${version}",
+  "name": "Arqiu Core",
+  "description": "Core for all mods from Arqiu-owo",
+  "authors": ["Arqiu-owo"],
+  "license": ["LGPL-3.0-only", "CC-BY-NC-SA-4.0"],
+  "environment": "*",
+  "icon": "assets/arqiucore/icon.png",
+  "entrypoints": {
+    "main": ["io.github.lwarqiu1shz.arqiucore.ArqiuCore"]
+  },
+  "mixins": [
+    { "config": "arqiucore.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
+    "java": ">=25"
+  },
+  "custom": {
+    "modmenu": { "badges": ["library"] }
+  }
+}
