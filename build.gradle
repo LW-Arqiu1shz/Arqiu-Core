@@ -1,0 +1,32 @@
+// 阿秋模组核心（Arqiu Core）—— Minecraft 26.3 / Fabric
+// 阿秋的模组共用的功能（更新提醒、模组列表双语名称…）：内嵌（jar-in-jar）进阿秋的每个模组。
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+// 构建轮次 -rN 只用于本机测试 jar 的文件名，不进 git、不上 GitHub：写在不入库的 round.properties 里（mod_round=N）。
+def roundFile = file('round.properties')
+def roundProps = new Properties()
+if (roundFile.exists()) { roundFile.withInputStream { roundProps.load(it) } }
+def modRound = roundProps.getProperty('mod_round', '').trim()
+version = modRound ? "${mod_version}-r${modRound}" : mod_version
+group = project.maven_group
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+processResources {
+    inputs.property "version", project.mod_version
+    filteringCharset = 'UTF-8'
+    // 只替换版本占位符（expand 会把 JSON 字符串里的 \n 变成真换行）；元数据里的版本不带 -rN。
+    filesMatching("fabric.mod.json") {
+        filter { line -> line.replace('${version}', project.mod_version.toString()) }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+base { archivesName = project.archives_base_name }
