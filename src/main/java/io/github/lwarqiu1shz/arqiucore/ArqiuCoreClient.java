@@ -1,13 +1,15 @@
 package io.github.lwarqiu1shz.arqiucore;
 
+import com.mojang.brigadier.CommandDispatcher;
 import io.github.lwarqiu1shz.arqiucore.core.UpdateCheck;
+import io.github.lwarqiu1shz.arqiucore.core.WikiCommand;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.client.Minecraft;
 
 /**
- * 客户端：进入世界时（{@code ClientPacketListenerMixin}）把检查结果发到聊天栏，每次启动游戏只发一次。
+ * 客户端：进入世界时（{@code ClientPacketListenerMixin}）把检查结果发到聊天栏，每次启动游戏只发一次；处理客户端指令 /wiki。
  */
 public final class ArqiuCoreClient {
     private static boolean shown;
@@ -39,5 +41,20 @@ public final class ArqiuCoreClient {
                 }
             });
         }, CompletableFuture.delayedExecutor(2, TimeUnit.SECONDS));
+    }
+
+    /** 把 /wiki 加进客户端的指令表：聊天栏里能补全、不会标红。真正执行在 {@link #runWikiCommand}。 */
+    public static <S> void addWikiCommand(CommandDispatcher<S> dispatcher) {
+        dispatcher.register(WikiCommand.<S>node(arg -> { }));
+    }
+
+    /** 玩家在聊天栏发出的指令是 /wiki 时在本地处理，返回 true（不再发给服务器）。 */
+    public static boolean runWikiCommand(String command) {
+        String arg = WikiCommand.argumentOf(command);
+        if (arg == null) {
+            return false;
+        }
+        WikiMessages.show(arg);
+        return true;
     }
 }
