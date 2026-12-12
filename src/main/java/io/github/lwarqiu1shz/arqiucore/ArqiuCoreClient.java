@@ -1,17 +1,23 @@
 package io.github.lwarqiu1shz.arqiucore;
 
+import io.github.lwarqiu1shz.arqiucore.core.Settings;
 import io.github.lwarqiu1shz.arqiucore.core.UpdateCheck;
+import io.github.lwarqiu1shz.arqiucore.core.WikiCache;
+import io.github.lwarqiu1shz.arqiucore.core.WikiCommand;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.client.Minecraft;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * 客户端入口（专用服务端不会加载此类）：进入世界时把检查结果发到聊天栏，每次启动游戏只发一次。
+ * 客户端入口（专用服务端不会加载此类）：进入世界时把检查结果发到聊天栏，每次启动游戏只发一次；
+ * 缓存 WIKI，注册客户端指令 /wiki。
  */
 @Mod(value = ArqiuCore.MOD_ID, dist = Dist.CLIENT)
 public final class ArqiuCoreClient {
@@ -19,6 +25,12 @@ public final class ArqiuCoreClient {
 
     public ArqiuCoreClient() {
         NeoForge.EVENT_BUS.addListener(ArqiuCoreClient::onLoggingIn);
+        NeoForge.EVENT_BUS.addListener(ArqiuCoreClient::onRegisterCommands);
+        WikiCache.start(FMLPaths.GAMEDIR.get(), Settings.enabled(FMLPaths.CONFIGDIR.get(), ArqiuCore.LOG), ArqiuCore.LOG);
+    }
+
+    private static void onRegisterCommands(RegisterClientCommandsEvent event) {
+        event.getDispatcher().register(WikiCommand.node(WikiMessages::show));
     }
 
     private static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
