@@ -23,6 +23,8 @@
   - 不想要提醒（比如整合包）：在 `config/arqiucore.properties` 里写 `enabled=false`。
 - **模组列表双语名称**（NeoForge / Forge）：模组列表里的名称跟随游戏语言，并按翻译后的名称排序；搜索时中文名和英文原名都能搜到。
   1.20.1 Forge 还会翻译模组简介。Fabric 版不需要（Mod Menu 本来就支持）。
+- **Wiki**（1.1.0 起）：游戏里输入 `/wiki 模组英文名`（按 Tab 补全），聊天栏里可以选择打开在线 Wiki 或本地 Wiki。
+  联网启动游戏时会把 Wiki 缓存到 `.minecraft/ArqiuWikis`，没网也能看。
 
 ### 支持的版本
 
@@ -79,6 +81,8 @@ A shared library used by all of Arqiu's mods. It is **bundled inside each of Arq
 - **Translated mod list names** (NeoForge / Forge): mod names in the mod list follow the game language and are sorted by
   the translated name; searching matches both the translated and the original English name.
   On 1.20.1 Forge the mod description is translated as well. Not needed on Fabric (Mod Menu already does this).
+- **Wiki** (since 1.1.0): type `/wiki <mod name>` in chat (Tab completes it) and pick the online or the local wiki.
+  Wikis are saved to `.minecraft/ArqiuWikis` when the game starts online, so they work offline too.
 
 ### Supported versions
 

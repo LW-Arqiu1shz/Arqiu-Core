@@ -3,8 +3,10 @@ package io.github.lwarqiu1shz.arqiucore;
 import com.mojang.logging.LogUtils;
 import io.github.lwarqiu1shz.arqiucore.core.Settings;
 import io.github.lwarqiu1shz.arqiucore.core.UpdateCheck;
+import io.github.lwarqiu1shz.arqiucore.core.WikiCache;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -23,7 +25,12 @@ public final class ArqiuCore implements ModInitializer {
     @Override
     public void onInitialize() {
         FabricLoader loader = FabricLoader.getInstance();
-        if (!Settings.enabled(loader.getConfigDir(), LOG)) {
+        boolean enabled = Settings.enabled(loader.getConfigDir(), LOG);
+        if (loader.getEnvironmentType() == EnvType.CLIENT) {
+            // 缓存 WIKI（客户端指令 /wiki 见 ClientPacketListenerMixin）
+            WikiCache.start(loader.getGameDir(), enabled, LOG);
+        }
+        if (!enabled) {
             LOG.info("[Arqiu Core] Turned off in config/{}", Settings.FILE_NAME);
             return;
         }
