@@ -6,5 +6,15 @@
   "message.arqiucore.update": "[前往更新]",
   "message.arqiucore.open_page": "開啟 MC百科 下載頁",
   "message.arqiucore.how_to_turn_off": "不想看到提醒：把 config/arqiucore.properties 裡的 enabled 改成 false",
-  "message.arqiucore.offline": "由於網路問題，更新檢查無法正常進行，模組版本可能落後。"
+  "message.arqiucore.offline": "由於網路問題，更新檢查無法正常進行，模組版本可能落後。",
+  "message.arqiucore.wiki.title": "%s Wiki：",
+  "message.arqiucore.wiki.online": "[線上Wiki]",
+  "message.arqiucore.wiki.online.hover": "用瀏覽器打開網站上的 Wiki",
+  "message.arqiucore.wiki.local": "[本機Wiki]",
+  "message.arqiucore.wiki.local.hover": "用瀏覽器打開快取在本機的 Wiki，沒網路也能看\n版本 %s",
+  "message.arqiucore.wiki.not_cached": "[本機Wiki未快取]",
+  "message.arqiucore.wiki.not_cached.hover": "連網啟動一次遊戲後會自動快取",
+  "message.arqiucore.wiki.list": "有 Wiki 的模組：",
+  "message.arqiucore.wiki.none": "還不知道有哪些 Wiki，連網啟動一次遊戲後再試試。",
+  "message.arqiucore.wiki.unknown": "沒有找到「%s」的 Wiki。"
 }
