@@ -1,0 +1,25 @@
+{
+  "about": "Arqiu Core 自带的 WIKI 清单（编译时网站上有的），网站清单 wiki-list.json 下载不到时用。",
+  "wikis": {
+    "origolds": {
+      "name": "金源工艺",
+      "name_en": "OriGolds",
+      "page": "OriGolds/"
+    },
+    "origolds_ar": {
+      "name": "金源工艺：古金极锻",
+      "name_en": "OriGolds: Ancient Reforge",
+      "page": "OriGolds-Ancient-Reforge/"
+    },
+    "origolds_ia": {
+      "name": "金源工艺：工业时代",
+      "name_en": "OriGolds: Industrial Age",
+      "page": "OriGolds-Industrialized-Age/"
+    },
+    "solapocalypsis": {
+      "name": "焚于烈日之下",
+      "name_en": "Solapocalypsis",
+      "page": "Solapocalypsis/"
+    }
+  }
+}

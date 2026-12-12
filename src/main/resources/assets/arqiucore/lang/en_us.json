@@ -6,5 +6,15 @@
   "message.arqiucore.update": "[Update]",
   "message.arqiucore.open_page": "Open the download page",
   "message.arqiucore.how_to_turn_off": "To turn this off, set enabled=false in config/arqiucore.properties",
-  "message.arqiucore.offline": "The update check could not finish because of a network problem; your mods may be out of date."
+  "message.arqiucore.offline": "The update check could not finish because of a network problem; your mods may be out of date.",
+  "message.arqiucore.wiki.title": "%s Wiki:",
+  "message.arqiucore.wiki.online": "[Online Wiki]",
+  "message.arqiucore.wiki.online.hover": "Open the wiki on the website in your browser",
+  "message.arqiucore.wiki.local": "[Local Wiki]",
+  "message.arqiucore.wiki.local.hover": "Open the copy saved on this computer; works offline\nVersion %s",
+  "message.arqiucore.wiki.not_cached": "[Local Wiki not cached]",
+  "message.arqiucore.wiki.not_cached.hover": "It is saved automatically the next time you start the game online",
+  "message.arqiucore.wiki.list": "Mods with a wiki:",
+  "message.arqiucore.wiki.none": "No wikis known yet. Start the game once while online, then try again.",
+  "message.arqiucore.wiki.unknown": "No wiki found for \"%s\"."
 }
