@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import java.util.Properties;
 
 /**
- * 设置文件 config/arqiucore.properties。只有一项：enabled=false 时完全不联网。
+ * 设置文件 config/arqiucore.properties。只有一项：enabled=false 时完全不联网（不检查更新、不缓存 WIKI）。
  * 整合包作者不想让玩家看到提醒时，把它改成 false 就行。
  */
 public final class Settings {
@@ -33,8 +33,8 @@ public final class Settings {
             Files.createDirectories(configDir);
             try (Writer out = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
                 out.write("# 阿秋模组核心 / Arqiu Core\n");
-                out.write("# 进入世界时检查阿秋的模组有没有新版本。改成 false 就不再联网检查。\n");
-                out.write("# Checks Arqiu's mods for new versions when you join a world. Set to false to turn it off.\n");
+                out.write("# 进入世界时检查阿秋的模组有没有新版本，启动时缓存 WIKI。改成 false 就不再联网。\n");
+                out.write("# Checks Arqiu's mods for new versions and caches their wikis. Set to false to stay offline.\n");
                 out.write("enabled=true\n");
             }
         } catch (IOException e) {
